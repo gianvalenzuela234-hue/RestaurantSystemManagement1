@@ -8,7 +8,8 @@ import java.util.ArrayList;
 
 public class RestaurantApp extends JFrame {
 
-    private JTable cartTable;
+	private static final long serialVersionUID = 1L;
+	private JTable cartTable;
     private DefaultTableModel tableModel;
     private JLabel totalLabel;
 
@@ -21,7 +22,7 @@ public class RestaurantApp extends JFrame {
         cart = new ArrayList<OrderItem>();
         orderHistory = new ArrayList<Order>();
 
-        setTitle("Restaurant Management System");
+        setTitle("RESTAUNUT 4U <3");
         setSize(850, 550);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -29,7 +30,7 @@ public class RestaurantApp extends JFrame {
 
         // Restaurant Title --------------------------------------------------------------------------------------------------------------------------------------------------------
         JLabel title = new JLabel(
-            "RESTAURANT MANAGEMENT SYSTEM",
+            "RESTAUNUT 4U <3",
             SwingConstants.CENTER
         );
 
