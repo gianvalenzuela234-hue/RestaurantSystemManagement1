@@ -19,7 +19,7 @@ public class Order {
         this.customer = customer;
         this.payment = payment;
 
-        // Save a separate copy of the cart
+        // Save a separate copy of the cart --------------------------------------------------------------------------------------------------------------------------------------------------------
         this.items = new ArrayList<OrderItem>();
 
         for (OrderItem item : cart) {

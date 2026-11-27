@@ -27,7 +27,7 @@ public class RestaurantApp extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // Restaurant Title
+        // Restaurant Title --------------------------------------------------------------------------------------------------------------------------------------------------------
         JLabel title = new JLabel(
             "RESTAURANT MANAGEMENT SYSTEM",
             SwingConstants.CENTER
@@ -49,14 +49,14 @@ public class RestaurantApp extends JFrame {
 
         leftPanel.setPreferredSize(new Dimension(270, 0));
 
-        // Product Buttons Panel
+        // Product Buttons Panel --------------------------------------------------------------------------------------------------------------------------------------------------------
         JPanel menuGrid = new JPanel(new GridLayout(0, 2, 8, 8));
 
         menuGrid.setBorder(
             BorderFactory.createEmptyBorder(10, 10, 10, 10)
         );
 
-        // Create Products
+        // Create Products --------------------------------------------------------------------------------------------------------------------------------------------------------
         ArrayList<MenuItem> menuItems = new ArrayList<MenuItem>();
 
         menuItems.add(new Food("Burger", 99.00));
@@ -69,7 +69,7 @@ public class RestaurantApp extends JFrame {
         menuItems.add(new Drink("Coke", 40.00));
         menuItems.add(new Drink("Milk Tea", 89.00));
 
-        // Generate Individual Product Buttons
+        // Generate Individual Product Buttons --------------------------------------------------------------------------------------------------------------------------------------------------------
         for (MenuItem item : menuItems) {
 
             JButton productButton = new JButton(
@@ -93,14 +93,12 @@ public class RestaurantApp extends JFrame {
             menuGrid.add(productButton);
         }
 
-        // Scrollable Menu
-        JScrollPane menuScroll = new JScrollPane(menuGrid);
-
-        leftPanel.add(menuScroll, BorderLayout.CENTER);
+        // Scrollable Menu --------------------------------------------------------------------------------------------------------------------------------------------------------
+        leftPanel.add(menuGrid, BorderLayout.CENTER);
 
         add(leftPanel, BorderLayout.WEST);
 
-        // Shopping Cart Table
+        // Shopping Cart Table --------------------------------------------------------------------------------------------------------------------------------------------------------
         String[] columns = {
             "Item", "Category", "Price",
             "Quantity", "Subtotal"
@@ -129,7 +127,7 @@ public class RestaurantApp extends JFrame {
 
         add(centerPanel, BorderLayout.CENTER);
 
-        // Bottom Panel
+        // Bottom Panel -----------------------------------------------------------------------------------------------------------------------------------------------------
         JPanel bottomPanel = new JPanel(new BorderLayout());
         
         JPanel buttonPanel = new JPanel();
@@ -159,7 +157,7 @@ public class RestaurantApp extends JFrame {
 
         add(bottomPanel, BorderLayout.SOUTH);
 
-        // Button Actions
+        // Button Actions ------------------------------------------------------------------------------------------------------------------------------------------------------
         removeButton.addActionListener(e -> removeFromCart());
 
         clearButton.addActionListener(e -> clearCart());
@@ -169,7 +167,7 @@ public class RestaurantApp extends JFrame {
         historyButton.addActionListener(e -> viewOrderHistory());
     }
 
-	// Add Product to Cart
+	// Add Product to Cart --------------------------------------------------------------------------------------------------------------------------------------------------------
     private void addToCart(MenuItem selectedItem) {
 
         if (selectedItem == null) {
@@ -199,7 +197,7 @@ public class RestaurantApp extends JFrame {
         refreshCart();
     }
 
-    // Remove One Quantity
+    // Remove One Quantity --------------------------------------------------------------------------------------------------------------------------------------------------------
     private void removeFromCart() {
 
         int selectedRow = cartTable.getSelectedRow();
@@ -225,8 +223,8 @@ public class RestaurantApp extends JFrame {
 
         refreshCart();
     }
-
-    // Clear Shopping Cart
+ 
+    // Clear Shopping Cart --------------------------------------------------------------------------------------------------------------------------------------------------------
     private void clearCart() {
 
         cart.clear();
@@ -234,7 +232,7 @@ public class RestaurantApp extends JFrame {
         refreshCart();
     }
 
-    // Update Cart Table and Total
+    // Update Cart Table and Total --------------------------------------------------------------------------------------------------------------------------------------------------------
     private void refreshCart() {
 
         tableModel.setRowCount(0);
@@ -269,7 +267,7 @@ public class RestaurantApp extends JFrame {
         );
     }
 
-    // Checkout and Payment
+    // Checkout and Payment --------------------------------------------------------------------------------------------------------------------------------------------------------
 
 private void checkout() {
 
@@ -282,7 +280,7 @@ private void checkout() {
         return;
     }
 
-    // Get Customer Name
+    // Get Customer Name --------------------------------------------------------------------------------------------------------------------------------------------------------
     String customerName = JOptionPane.showInputDialog(
         this,
         "Enter customer name:",
@@ -305,14 +303,14 @@ private void checkout() {
         return;
     }
 
-    // Calculate Total
+    // Calculate Total --------------------------------------------------------------------------------------------------------------------------------------------------------
     double total = 0;
 
     for (OrderItem item : cart) {
         total += item.getSubtotal();
     }
 
-    // Get Payment
+    // Get Payment --------------------------------------------------------------------------------------------------------------------------------------------------------
     String input = JOptionPane.showInputDialog(
         this,
         String.format(
@@ -342,18 +340,18 @@ private void checkout() {
             return;
         }
 
-        // Create Customer
+        // Create Customer --------------------------------------------------------------------------------------------------------------------------------------------------------
         Customer customer = new Customer(customerName);
 
-        // Create Order
+        // Create Order --------------------------------------------------------------------------------------------------------------------------------------------------------
         Order newOrder = new Order(
             customer, cart, payment
         );
 
-        // Save Completed Order
+        // Save Completed Order --------------------------------------------------------------------------------------------------------------------------------------------------------
         orderHistory.add(newOrder);
 
-        // Generate Receipt
+        // Generate Receipt --------------------------------------------------------------------------------------------------------------------------------------------------------
         StringBuilder receipt = new StringBuilder();
 
         receipt.append("===== RESTAURANT RECEIPT =====\n\n");
@@ -401,7 +399,7 @@ private void checkout() {
             JOptionPane.INFORMATION_MESSAGE
         );
 
-        // Clear Cart After Successful Payment
+        // Clear Cart After Successful Payment --------------------------------------------------------------------------------------------------------------------------------------------------------
         cart.clear();
 
         refreshCart();
@@ -482,7 +480,7 @@ private void viewOrderHistory() {
 }
 
 
-    // Main Method
+    // Main Method --------------------------------------------------------------------------------------------------------------------------------------------------------
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
